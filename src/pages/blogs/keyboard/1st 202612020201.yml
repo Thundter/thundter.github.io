@@ -1,0 +1,308 @@
+meta:
+  author: thundter
+units:
+  nanoX: 18
+  nanoY: 34
+  nanoXpad: 5
+  nanoYpad: 6
+  nanoOutX: nanoX + nanoXpad
+  nanoOutY: nanoY + nanoYpad
+points:
+  zones:
+    matrix:
+      key.spread: U + 0.5
+      key.padding: U + 0.5
+      anchor:
+        shift: [100, -150]
+      columns:
+        outer:
+        pinky:
+        ring:
+        middle:
+          rows.modifiers.skip: true
+        index:
+          rows.modifiers.skip: true
+        inner:
+          rows.modifiers.skip: true
+      rows:
+        modifiers:
+        bottom:
+        home:
+        top:
+        numbers:
+        function:
+    thumbfan:
+      key.spread: U + 0.5
+      anchor: 
+        ref: matrix_index_modifiers
+      columns:
+        left:
+          key:
+            shift: [-u-0.5,-u*.25]
+        left2:
+          key:
+            shift: [-u-0.5,-u*.25]
+        middle:
+          key:
+            rotate: -9
+            shift: [3-u-1,-1.5-u*.25]
+        right:
+          key:
+            rotate: -20
+            shift: [5.5-u-1,-7.5-u*.25]
+        inner:
+          key:
+            rotate: -29
+            shift: [6.5-u-1,-17-u*.25]
+      rows:
+        thumb:
+  mirror:
+      ref: matrix_inner_numbers
+      distance: 130
+outlines:
+  keys:
+    - where: true
+      what: rectangle
+      size: 14
+  left:
+    - where: /^matrix_.*/
+      what: rectangle
+      size: [u*2.5, u*1.75]
+      fillet: 5
+      adjust.shift: [u/2, -u*0.125]
+    - where: matrix_inner_bottom
+      what: rectangle
+      size: [u*1.5, u*1.5]
+      adjust.shift: [u, -u]
+    - where: thumbfan_left2_thumb
+      what: rectangle
+      size: [u*1.5, u*1.5]
+    - where: thumbfan_middle_thumb
+      what: rectangle
+      size: [u*1.5, u*1.5]
+    - where: thumbfan_right_thumb
+      what: rectangle
+      size: [u*1.3, u*1.5]
+    - where: thumbfan_right_upper
+      what: rectangle
+      size: [u*2, u*1.5]
+      adjust.shift: [-3, 0]    
+    - where: thumbfan_inner_thumb
+      what: rectangle
+      size: [u*0.75, u*1.5]
+      adjust.shift: [-u/3, 0]    
+    - where: thumbfan_inner_thumb
+      what: rectangle
+      size: [u, u*1.5]
+      fillet: 5
+      adjust.shift: [u*0.33, 0]
+  left_holes:  
+    - where: matrix_outer_function
+      what: circle
+      radius: 0.8
+      adjust.shift: [0.52u, -0.52u]
+    - where: matrix_outer_bottom
+      what: circle
+      radius: 0.8
+      adjust.shift: [0.52u, -0.52u]
+    - where: matrix_inner_function
+      what: circle
+      radius: 0.8
+      adjust.shift: [1.4u, 0.35u]
+    - where: thumbfan_right_thumb
+      what: circle
+      radius: 0.8
+      adjust.shift: [0.6u, -0.03u]
+  right:
+    - where: /^mirror_matrix_.*/
+      what: rectangle
+      size: [U*2.5, U*1.75]
+      fillet: 5
+      adjust.shift: [u/2, -u*0.125]
+    - where: mirror_matrix_inner_bottom
+      what: rectangle
+      size: [u*1.5, u*1.5]
+      adjust.shift: [u, -u]
+    - where: mirror_thumbfan_left2_thumb
+      what: rectangle
+      size: [u*1.5, u*1.5]
+    - where: mirror_thumbfan_middle_thumb
+      what: rectangle
+      size: [u*1.5, u*1.5]
+    - where: mirror_thumbfan_right_thumb
+      what: rectangle
+      size: [u*1.3, u*1.5]
+    - where: mirror_thumbfan_right_upper
+      what: rectangle
+      size: [u*2, u*1.5]
+      adjust.shift: [-3, 0]    
+    - where: mirror_thumbfan_inner_thumb
+      what: rectangle
+      size: [u*0.75, u*1.5]
+      adjust.shift: [-u/3, 0]    
+    - where: mirror_thumbfan_inner_thumb
+      what: rectangle
+      size: [u, u*1.5]
+      fillet: 5
+      adjust.shift: [u*0.33, 0]
+  right_holes:  
+    - where: mirror_matrix_outer_function
+      what: circle
+      radius: 0.8
+      adjust.shift: [0.52u, -0.52u]
+    - where: mirror_matrix_outer_bottom
+      what: circle
+      radius: 0.8
+      adjust.shift: [0.52u, -0.52u]
+    - where: mirror_matrix_inner_function
+      what: circle
+      radius: 0.8
+      adjust.shift: [1.4u, 0.35u]
+    - where: mirror_thumbfan_right_thumb
+      what: circle
+      radius: 0.8
+      adjust.shift: [0.6u, -0.03u]
+  right_plate:      
+    - name: right
+    - operation: subtract
+      name: right_holes
+  left_plate:
+    - name: left
+    - operation: subtract
+      name: left_holes
+  right_cutout:
+    - name: right
+    - operation: subtract
+      name: keys
+    - operation: subtract
+      name: right_holes
+  left_cutout:
+    - name: left
+    - operation: subtract
+      name: keys
+    - operation: subtract
+      name: left_holes
+pcbs:
+  left:
+    outlines:
+      main:
+        outline: left_plate
+    footprints:
+      mx_hotswap:
+        what: mx
+        where: [/^matrix_.*/, /^thumbfan_.*/]
+        params:
+          keycaps: true
+          reverse: false
+          hotswap: true
+          from: "{{column_net}}"
+          to: "{{colrow}}"
+      diode_main:
+        what: diode
+        where: [/^matrix_.*/, /^thumbfan_.*/]
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+        adjust:
+          shift: [0, u/3-2]
+          rotate: 180
+      controller:
+        what: promicro
+        params.orientation: up
+        where:
+          ref: matrix_inner_top
+          shift: [u/2 + 5.5 + nanoX/2, -u/2 + 4.5]
+          rotate: -90
+      # Battery pack
+      jstph:
+        what: jstph
+        where:
+          ref: matrix_inner_home
+          shift: [u/2 + 4, -5]
+          rotate: 0
+        params:
+          side: B
+          pos: pos
+          neg: GND
+      # Reset switch (horizontal community version)
+      horizontal_reset:
+        what: EVQPUC
+        params: 
+          from: GND
+          to: RST 
+        where:
+          ref: matrix_inner_home
+          shift: [23 + 5.3, -u/2 - 7.5 + 4.5]
+          rotate: -142
+      # Battery on/off switch
+      battery_switch:
+        what: slider
+        where:
+          ref: matrix_inner_home
+          shift: [20.3, -u/2 - 9.4]
+          rotate: -142
+        params:
+  right:
+    outlines:
+      main:
+        outline: right_plate
+    footprints:
+      mx_hotswap:
+        what: mx
+        where: [/^mirror_matrix_.*/, /^mirror_thumbfan_.*/]
+        params:
+          keycaps: true
+          reverse: false
+          hotswap: true
+          from: "{{column_net}}"
+          to: "{{colrow}}"
+        adjust:
+          rotate: 180
+      diode_main:
+        what: diode
+        where: [/^mirror_matrix_.*/, /^mirror_thumbfan_.*/]
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+        adjust:
+          shift: [0, u/3-2]
+          rotate: 0
+      # nice! nano v2
+      controller:
+        # what: nice_nano
+        what: promicro
+        params.orientation: down
+        where:
+          ref: mirror_matrix_inner_top
+          shift: [u/2 + 5.5 + nanoX/2, -u/2 + 4.5]
+          rotate: 90
+      # Battery pack
+      jstph:
+        what: jstph
+        where:
+          ref: mirror_matrix_inner_home
+          shift: [u/2 + 4, -5]
+          rotate: 0
+        params:
+          side: B
+          pos: pos
+          neg: GND
+      # Reset switch (horizontal community version)
+      horizontal_reset:
+        what: EVQPUC
+        params: 
+          from: GND
+          to: RST 
+          # side: B
+        where:
+          ref: mirror_matrix_inner_home
+          shift: [23 + 5.3, -u/2 - 7.5 + 4.5]
+          rotate: -142
+      # Battery on/off switch
+      battery_switch:
+        what: slider
+        where:
+            ref: mirror_matrix_inner_home
+            shift: [0, -u/2]
+            rotate: -142
+        params:
