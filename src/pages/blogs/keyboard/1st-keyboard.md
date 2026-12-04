@@ -9,3 +9,5 @@ The RP2040ProMicro is a main control board developed based on the RP2040, pin-co
 ![Dimensions](HeliosOxB2_Dimensions.avif)
 
 ![Pin Diagram](HeliosOxB2_PinDiagram.avif)
+
+[source](https://www.aliexpress.com/item/1005009734780440.html)
