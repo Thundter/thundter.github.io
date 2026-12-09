@@ -16,49 +16,68 @@ points:
         shift: [100, -150]
       columns:
         outer:
+          key.column_net: COL1
         pinky:
+          key.column_net: COL2
         ring:
+          key.column_net: COL3
         middle:
+          key.column_net: COL4
           rows.modifiers.skip: true
         index:
+          key.column_net: COL5
           rows.modifiers.skip: true
         inner:
+          key.column_net: COL6
           rows.modifiers.skip: true
       rows:
         modifiers:
+          row_net: ROW21
         bottom:
+          row_net: ROW20
         home:
+          row_net: ROW11
         top:
+          row_net: ROW10
         numbers:
+          row_net: ROW9
         function:
+          row_net: ROW8
     thumbfan:
       key.spread: U + 0.5
-      anchor: 
+      anchor:
         ref: matrix_index_modifiers
       columns:
         left:
           key:
-            shift: [-u-0.5,-u*.25]
+            column_net: COL4
+            shift: [-u-0.5, -u*.25]
         left2:
           key:
-            shift: [-u-0.5,-u*.25]
+            column_net: COL5
+            shift: [-u-0.5, -u*.25]
         middle:
           key:
+            column_net: COL6
             rotate: -9
-            shift: [3-u-1,-1.5-u*.25]
+            shift: [3-u-1, -1.5-u*.25]
         right:
           key:
+            column_net: COL7
             rotate: -20
-            shift: [5.5-u-1,-7.5-u*.25]
+            shift: [5.5-u-1, -7.5-u*.25]
         inner:
+          rows.thumb.row_net: ROW20
           key:
+            column_net: COL7
             rotate: -29
-            shift: [6.5-u-1,-17-u*.25]
+            shift: [6.5-u-1, -17-u*.25]
       rows:
         thumb:
+          row_net: ROW21
   mirror:
-      ref: matrix_inner_numbers
-      distance: 130
+    ref: matrix_inner_numbers
+    distance: 130
 outlines:
   keys:
     - where: true
@@ -83,20 +102,16 @@ outlines:
     - where: thumbfan_right_thumb
       what: rectangle
       size: [u*1.3, u*1.5]
-    - where: thumbfan_right_upper
-      what: rectangle
-      size: [u*2, u*1.5]
-      adjust.shift: [-3, 0]    
     - where: thumbfan_inner_thumb
       what: rectangle
       size: [u*0.75, u*1.5]
-      adjust.shift: [-u/3, 0]    
+      adjust.shift: [-u/3, 0]
     - where: thumbfan_inner_thumb
       what: rectangle
       size: [u, u*1.5]
       fillet: 5
       adjust.shift: [u*0.33, 0]
-  left_holes:  
+  left_holes:
     - where: matrix_outer_function
       what: circle
       radius: 0.8
@@ -132,20 +147,16 @@ outlines:
     - where: mirror_thumbfan_right_thumb
       what: rectangle
       size: [u*1.3, u*1.5]
-    - where: mirror_thumbfan_right_upper
-      what: rectangle
-      size: [u*2, u*1.5]
-      adjust.shift: [-3, 0]    
     - where: mirror_thumbfan_inner_thumb
       what: rectangle
       size: [u*0.75, u*1.5]
-      adjust.shift: [-u/3, 0]    
+      adjust.shift: [-u/3, 0]
     - where: mirror_thumbfan_inner_thumb
       what: rectangle
       size: [u, u*1.5]
       fillet: 5
       adjust.shift: [u*0.33, 0]
-  right_holes:  
+  right_holes:
     - where: mirror_matrix_outer_function
       what: circle
       radius: 0.8
@@ -162,7 +173,7 @@ outlines:
       what: circle
       radius: 0.8
       adjust.shift: [0.6u, -0.03u]
-  right_plate:      
+  right_plate:
     - name: right
     - operation: subtract
       name: right_holes
@@ -182,6 +193,7 @@ outlines:
       name: keys
     - operation: subtract
       name: left_holes
+# Helios OxB2 is Pro Micro-compatible, so both sockets use Ergogen's promicro footprint.
 pcbs:
   left:
     outlines:
@@ -207,41 +219,26 @@ pcbs:
           shift: [0, u/3-2]
           rotate: 180
       controller:
-        what: promicro
-        params.orientation: up
+        what: rp2040_promicro
+        params:
+          orientation: up
+          GP1: COL1
+          GP2: COL2
+          GP3: COL3
+          GP4: COL4
+          GP5: COL5
+          GP6: COL6
+          GP7: COL7
+          GP8: ROW8
+          GP9: ROW9
+          GP10: ROW10
+          GP11: ROW11
+          GP20: ROW20
+          GP21: ROW21
         where:
           ref: matrix_inner_top
           shift: [u/2 + 5.5 + nanoX/2, -u/2 + 4.5]
           rotate: -90
-      # Battery pack
-      jstph:
-        what: jstph
-        where:
-          ref: matrix_inner_home
-          shift: [u/2 + 4, -5]
-          rotate: 0
-        params:
-          side: B
-          pos: pos
-          neg: GND
-      # Reset switch (horizontal community version)
-      horizontal_reset:
-        what: EVQPUC
-        params: 
-          from: GND
-          to: RST 
-        where:
-          ref: matrix_inner_home
-          shift: [23 + 5.3, -u/2 - 7.5 + 4.5]
-          rotate: -142
-      # Battery on/off switch
-      battery_switch:
-        what: slider
-        where:
-          ref: matrix_inner_home
-          shift: [20.3, -u/2 - 9.4]
-          rotate: -142
-        params:
   right:
     outlines:
       main:
@@ -267,42 +264,24 @@ pcbs:
         adjust:
           shift: [0, u/3-2]
           rotate: 0
-      # nice! nano v2
       controller:
-        # what: nice_nano
-        what: promicro
-        params.orientation: down
+        what: rp2040_promicro
+        params:
+          orientation: down
+          GP1: COL1
+          GP2: COL2
+          GP3: COL3
+          GP4: COL4
+          GP5: COL5
+          GP6: COL6
+          GP7: COL7
+          GP8: ROW8
+          GP9: ROW9
+          GP10: ROW10
+          GP11: ROW11
+          GP20: ROW20
+          GP21: ROW21
         where:
           ref: mirror_matrix_inner_top
           shift: [u/2 + 5.5 + nanoX/2, -u/2 + 4.5]
           rotate: 90
-      # Battery pack
-      jstph:
-        what: jstph
-        where:
-          ref: mirror_matrix_inner_home
-          shift: [u/2 + 4, -5]
-          rotate: 0
-        params:
-          side: B
-          pos: pos
-          neg: GND
-      # Reset switch (horizontal community version)
-      horizontal_reset:
-        what: EVQPUC
-        params: 
-          from: GND
-          to: RST 
-          # side: B
-        where:
-          ref: mirror_matrix_inner_home
-          shift: [23 + 5.3, -u/2 - 7.5 + 4.5]
-          rotate: -142
-      # Battery on/off switch
-      battery_switch:
-        what: slider
-        where:
-            ref: mirror_matrix_inner_home
-            shift: [0, -u/2]
-            rotate: -142
-        params:
